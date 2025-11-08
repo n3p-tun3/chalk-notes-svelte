@@ -1,6 +1,6 @@
 <script lang="ts">
-	import logo from '$lib/assets/logo//DagmawiBabiLogo.png';
-	import logo2 from '$lib/assets/logo//DagmawiBabiLogoWhite.png';
+	import logo from '$lib/assets/logo//Logo.png';
+	import logo2 from '$lib/assets/logo//LogoWhite.png';
 	import {
 		Instagram,
 		Github,

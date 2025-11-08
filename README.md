@@ -1,98 +1,149 @@
-# Getting Started 
+# Chalk Notes - Svelte
 
-This project is one of the quickest and barebones way of configuring and deploying your blog site. After the initial setup and deployment, everything else is automated all you have to do is just write your blogs into a markdown file and add metadata. Categorizing, sorting by date, rendering and styling is all handled for you.
+*A fork of [Dagmawi Babi's](https://www.dagmawi.dev/) [BareBlogs](https://github.com/dagmawibabi/BareBlogs)  with enhanced Notion integration*
 
-### Just follow the steps to configure and deploy your blog site.
+Chalk Notes is one of the quickest and most streamlined ways to configure and deploy your blog site. After the initial setup and deployment, everything else is automated - you can write your blogs directly in Notion or as markdown files, and the categorizing, sorting by date, rendering and styling is all handled for you.
 
-1. To get started just fork this repository and clone to your machine. 
-2. Open the project in your favorite IDE or text editor.
-3. Open your terminal and run `pnpm install` and then `pnpm run dev` then open the link in your browser to see the default setup with the sample blog profile with example blogs.
+## Features
 
-### Now, let's start customizing and personalizing your blog site. 
+- 📝 **Dual Content Sources**: Write blogs in Notion or traditional markdown files
+- 🔄 **Notion Sync**: Sync published blogs from your Notion database
+- 🎨 **Clean, Responsive Design**: Beautiful blog layout with dark/light mode
+- 🏷️ **Smart Categorization**: Automatic categorization and tagging
+- ⚡ **Fast Performance**: Built with SvelteKit for optimal speed
+- 📱 **Mobile Friendly**: Responsive design that works on all devices
 
-4. Start by navigating to the `src\lib` directory and open the `config.json` file in your IDE.
-5. Edit the `config.json` file with your personal info.
+## Quick Start
 
-![config-file](https://github.com/dagmawibabi/BareBlogs/blob/main/static/blog-images/GettingStarted/config-file.png)
+1. Fork this repository and clone it to your machine
+2. Open the project in your favorite IDE or text editor
+3. Install dependencies: `pnpm install`
+4. Start the development server: `pnpm run dev`
+5. Open the link in your browser to see the default setup
 
-* Most of the configurations are self explanatory but the less obvious one is the `newBlogThreshold` key which represents the maximum number of days to consider a blog post as new. It can be set to any positive integer. So the default `10` means any blog post written within the last 10 days is considered as new and the `NEW` tag and the emerald highlight will be applied to the new blog posts.
+## Configuration
 
-6. To replace the default logo at the header, navigate to the `src\lib\assets\logo` directory and replace the `DagmawiBabiLogo.png` file with your own light-mode logo image and `DagmawiBabiLogoWhite.png` file with your own dark-mode logo image.
+### Personal Settings
 
-### With configurations out of the way let's get started writing your first blog post.
+1. Navigate to `src/lib/config.json` and update it with your personal information:
 
-The file hierarchy for your blogs is as follows:
-
+```json
+{
+  "name": "Your Blog Name",
+  "subtitle": "Your blog subtitle",
+  "description": "A brief description of your blog",
+  "newBlogThreshold": 10,
+  "telegram": "https://www.t.me/yourusername",
+  "linkedin": "https://www.linkedin.com/in/yourusername",
+  "instagram": "https://www.instagram.com/yourusername",
+  "twitter": "https://www.x.com/yourusername",
+  "github": "https://www.github.com/yourusername",
+  "email": "your@email.com"
+}
 ```
-BareBlogs
+
+The `newBlogThreshold` represents the maximum number of days to consider a blog post as "new". Posts within this timeframe will display a "NEW" tag with emerald highlighting.
+
+### Logo Customization
+
+2. Replace the default logos in `src/lib/assets/logo/`:
+   - `Logo.png` - Your light mode logo
+   - `LogoWhite.png` - Your dark mode logo
+
+## Content Management
+
+You have two options for managing your blog content:
+
+### Option 1: Notion Integration (Recommended)
+
+1. **Set up Notion Database**: 
+   - **Easy way**: Fork our [ready-made template](https://www.notion.so/chalknotes/2a5732a303f28169aa63caa5d406b1b2?v=2a5732a303f281588091000cd0bf665f) 
+   - **Manual way**: Create a database with these properties:
+     - `Title` (Title)
+     - `Status` (Select: Draft, Published)
+     - `Date` (Date)
+     - `Category` (Multi-select)
+     - `Description` (Text)
+
+2. **Configure Environment**: Copy `.env.example` to `.env` and fill in your details:
+   ```env
+   NOTION_API_KEY=your_notion_integration_token
+   NOTION_DATABASE_URL=your_notion_database_url
+   ```
+
+3. **Create Notion Integration**:
+   - Go to [Notion Integrations](https://www.notion.so/my-integrations)
+   - Create a new integration and copy the token
+   - Share your database with the integration
+
+4. **Sync Content**: Run `pnpm run sync-notion` to pull published blogs from Notion
+
+### Option 2: Manual Markdown Files
+
+If you prefer writing directly in markdown files:
+
+**File Structure:**
+```
+Chalk Notes
 ├── static
 │   └── blogs 
-│       └── My-First-Blog.md
-│       └── My-Second-Blog.md
-│       └── My-Third-Blog.md
+│       └── my-first-blog.md
+│       └── my-second-blog.md
 │   └── blog-images 
 │       └── MyFirstBlog
 │           └── header.png
-│           └── anotherImage.jpg
-│           └── yetAnotherMedia.gif
+│           └── image.jpg
 ```
-* The `blogs` folder is where all your writings as markdown will goto. While `blog-images` is where you place and organize your images and GIFs referenced in your blogs at. 
 
-7. Start by creating a new markdown file in the `src\blogs` directory. Name it something like `My-First-Blog.md`. Remember to use `-` instead of spaces when naming your files as it will make the URLs more readable.  
+1. Create a new markdown file in `static/blogs/` (use hyphens instead of spaces)
+2. Add frontmatter at the top:
 
-8. Open the `My-First-Blog.md` file in your IDE and add the following metadata at the top of the file:
-
-```
+```yaml
 ---
 title: My First Blog Post
 date: 2025-11-01
 category: "Journal"
+description: A brief description of your post
 ---
 ```
 
-9. Write your blog post content below the metadata. You can use Markdown syntax to format your text, add images, links, tables, code blocks, headings, blockquotes, lists and more.
+3. Write your content below the frontmatter using standard Markdown syntax
+4. Add images to `static/blog-images/YourBlogFolder/` and reference them:
+   ```markdown
+   ![Image Description](/blog-images/YourBlogFolder/image.png)
+   ```
 
-10. Copy an image to `blog-images/MyFirstBlog` as `header.png` and then reference it in your blog post using the following syntax:
+## Deployment
 
-```
-![Header Image](/blog-images/MyFirstBlog/header.png)
-```
+Deploy your blog to [Vercel](https://vercel.com) for free hosting:
 
-11. Save the file and refresh your browser to see your new blog post listed in the feed, click on it to read it. 
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Add your environment variables in Vercel dashboard (if using Notion)
+4. Deploy!
 
-12. That's it! You can continue and use [Vercel](https://vercel.com) to deploy your blog site. Have fun!
+## Markdown Syntax Reference
 
-### Syntaxes
+| Element | Syntax |
+|---------|--------|
+| **Images** | `![Alt text](/blog-images/folder/image.png)` |
+| **Links** | `[Link text](https://example.com)` |
+| **Code Blocks** | ` ```javascript`<br>`code here`<br>` ``` ` |
+| **Headings** | `# H1`, `## H2`, `### H3` |
+| **Blockquotes** | `> Quote text` |
+| **Lists** | `- Item` or `1. Item` |
 
-1. Images 
-```
-![Image Title](/blog-images/Folder/image.png)
-```
-2. Links 
-```
-[Link Text](https://example.com)
-```
-3. Code Blocks 
-```
-```javascript
-console.log('Hello World!');
-```
-4. Headings
-```
-# Heading 1
-## Heading 2
-### Heading 3
-```
-5. Blockquotes
-```
-> This is a blockquote.
-```
-6. Lists 
-```
-- Unordered List Item 1
-- Unordered List Item 2
-1. Ordered List Item 1
-2. Ordered List Item 2
-```
+## Scripts
 
-### Have fun writing!
+- `pnpm run dev` - Start development server
+- `pnpm run build` - Build for production
+- `pnpm run sync-notion` - Sync blogs from Notion
+- `pnpm run preview` - Preview production build
+
+## Contributing
+
+This project is a fork of [BareBlogs](https://github.com/dagmawibabi/BareBlogs). Contributions are welcome!
+
+---
+
+**Happy blogging with Chalk Notes! 📝**

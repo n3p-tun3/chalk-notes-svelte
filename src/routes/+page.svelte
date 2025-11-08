@@ -14,7 +14,7 @@
 >
 	<div class="flex flex-col gap-y-2">
 		<div class="flex items-center justify-between">
-			<div class="text-xl font-semibold">BareBlogs</div>
+			<div class="text-xl font-semibold">Chalk Notes</div>
 
 			<Button onclick={toggleMode} variant="ghost" size="icon">
 				<SunIcon
@@ -27,40 +27,40 @@
 			</Button>
 		</div>
 		<div class="pb-5">
-			This is one of the quickest ways to create and setup a blog site. All you have to do is fork
-			<a href="https://github.com/dagmawibabi/bareblogs" target="_blank" class="text-blue-600"
+			Chalk Notes is one of the quickest ways to create and setup a modern blog site with Notion integration. 
+			Forked from <a href="https://github.com/dagmawibabi/BareBlogs" target="_blank" class="text-blue-600">BareBlogs</a>, 
+			it adds seamless Notion integration while keeping the simplicity you love. All you have to do is fork
+			<a href="https://github.com/n3p-tun3/chalk-notes-svelte.git" target="_blank" class="text-blue-600"
 				>this repository
 			</a>
 			and deploy it to a hosting provider like
 			<a href="https://www.vercel.com" target="_blank" class="text-blue-600">Vercel</a>. This
 			project is completely open-source and free to use. It's also very easy and straightforward to
-			configure, use and customize. You will find a sample blog profile and guide on how to
-			configure and customize the blog site in the next page.
+			configure, use and customize. You can write directly in Notion or use traditional markdown files.
 		</div>
 		<div class="pb-5">
-			The project is built using <a href="https://svelte.dev" target="_blank" class="text-blue-600"
+			Built with <a href="https://svelte.dev" target="_blank" class="text-blue-600"
 				>SvelteKit</a
 			>
 			and
 			<a href="https://tailwindcss.com" target="_blank" class="text-blue-600">TailwindCSS</a>
-			with a few
-			<a href="https://www.shadcn-svelte.com" target="_blank" class="text-blue-600">ShadCN</a> components.
-			It has dark and light mode support and is responsive. You can simply write your blog posts in markdown,
-			add a few metadata and the site will automatically add it to the feed, categorize it in the appropriate
-			category and add your tags for quick navigations.
+			with <a href="https://www.shadcn-svelte.com" target="_blank" class="text-blue-600">ShadCN</a> components.
+			Features dark/light mode, responsive design, and seamless Notion integration. Write your blog posts in 
+			<a href="https://www.notion.so" target="_blank" class="text-blue-600">Notion</a> or markdown - 
+			the site automatically handles categorization, sorting, and styling.
 		</div>
 		<div class="pb-5">
-			If this is your first time dealing with Markdown, I recommend you checkout this <a
+			New to Markdown? Check out this <a
 				href="https://www.markdownguide.org/"
 				target="_blank"
 				class="text-blue-600">introduction to Markdown</a
 			>
-			and then checking out
+			and this handy
 			<a href="https://commonmark.org/help" target="_blank" class="text-blue-600">
-				this cheatsheet</a
-			> for the syntax. Enjoy writing and consider starring the repo!
+				cheatsheet</a
+			>. Or simply use our Notion integration for a familiar writing experience. Happy blogging!
 		</div>
-		<Button href="https://github.com/dagmawibabi/bareblogs" target="_blank" variant="secondary"
+		<Button href="https://github.com/n3p-tun3/chalk-notes-svelte.git" target="_blank" variant="secondary"
 			>Clone Repository</Button
 		>
 		<Button href="/blog">Goto Blogs</Button>
